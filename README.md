@@ -17,9 +17,12 @@ player.js                  pemutar halaman (GSAP / three.js) + skala ke layar HP
 vendor/gsap.min.js         GSAP 3.12.5 (dari repo asli)
 vendor/three/              three.js 0.169.0 + RoomEnvironment (dari repo asli)
 fonts/                     Inter, Poppins, JetBrains Mono, Pixelify Sans (dari repo asli)
+LICENSE                    MIT, dengan kredit kedua repo asli
+.claude-plugin/            manifest supaya repo ini bisa dipasang (marketplace + plugin)
 
 .claude/skills/animation-skills/
   SKILL.md                 cara memakai 8 skill dari repo Artem Novitckii
+  player.js                salinan player untuk project yang baru dipasang
   <nama>/template.html     template asli, byte per byte
   <nama>/upstream.md       SKILL.md asli: spec + taste
 
@@ -28,6 +31,9 @@ fonts/                     Inter, Poppins, JetBrains Mono, Pixelify Sans (dari r
   upstream.md              SKILL.md asli lengkap (39 KB)
   assets/starter-*.html    tujuh starter asli
 ```
+
+`skills/` adalah salinan `.claude/skills/` untuk pemasangan dari Integrations.
+Isinya sama; kalau mengubah satu, ubah juga yang lain.
 
 ## Cara pakai
 
@@ -68,10 +74,14 @@ Tiga tingkat, dari yang paling gampang:
      project. Berkasnya banyak, jadi beberapa putaran.
    - Atau lewat GitHub: commit pack ini, buat repo (privat), push, lalu di project
      tujuan minta agent `clone_repository` repo itu.
-3. **Semua chat, semua project, semua perangkat.** Tab Integrations adalah tempat
-   skill ditambahkan sekali untuk dipakai semua chat, dan dimatikan per project di
-   Project Details. Skill di sana dipasang dari sumber repo/URL, jadi yang dibutuhkan
-   adalah langkah 2 lewat GitHub.
+3. **Semua chat, semua project, semua perangkat.** Repo-nya sudah ada:
+   https://github.com/riskirachmad/animation-studio (privat, MIT).
+   Buka tab **Integrations** → tambah skill dari repo itu, lalu izinkan akses repo
+   privat bila diminta. Setelah itu `animation-skills` dan `bang-motion` tersedia di
+   semua chat; untuk mematikannya di satu project, buka Project Details project itu.
+   Skill yang dipasang begitu tidak membawa `vendor/`, `fonts/`, dan `player.js`, jadi
+   pada pemakaian pertama agent mengunduhnya sendiri — daftar URL-nya ada di
+   `SKILL.md` bagian "Dependensi".
 
 Di luar FreeMilk (Claude Code, Codex, Cursor dan agent lain), foldernya juga format
 Agent Skills biasa: salin `.claude/skills/*` ke `~/.claude/skills/` (Linux/macOS) atau

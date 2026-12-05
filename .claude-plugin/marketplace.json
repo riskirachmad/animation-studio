@@ -2,7 +2,7 @@
   "name": "animation-studio",
   "description": "Animation Studio — 8 animation skills from artemnovitckii/claude-animation-skills plus bang-motion from Bang Tutorial, ported so they build and play in the browser from a phone, with no Python, Node or ffmpeg.",
   "owner": {
-    "name": "Animation Studio"
+    "name": "riskirachmad"
   },
   "plugins": [
     {
