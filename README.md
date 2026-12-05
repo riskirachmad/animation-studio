@@ -74,11 +74,12 @@ Tiga tingkat, dari yang paling gampang:
      project. Berkasnya banyak, jadi beberapa putaran.
    - Atau lewat GitHub: commit pack ini, buat repo (privat), push, lalu di project
      tujuan minta agent `clone_repository` repo itu.
-3. **Semua chat, semua project, semua perangkat.** Repo-nya sudah ada:
-   https://github.com/riskirachmad/animation-studio (privat, MIT).
-   Buka tab **Integrations** → tambah skill dari repo itu, lalu izinkan akses repo
-   privat bila diminta. Setelah itu `animation-skills` dan `bang-motion` tersedia di
-   semua chat; untuk mematikannya di satu project, buka Project Details project itu.
+3. **Semua chat, semua project, semua perangkat.** Repo-nya sudah ada dan publik:
+   https://github.com/riskirachmad/animation-studio (MIT).
+   Buka tab **Integrations** → tambah skill dari repo itu. Setelah itu
+   `animation-skills` dan `bang-motion` tersedia di semua chat; untuk mematikannya
+   di satu project, buka Project Details project itu. Skill baru terbaca di chat
+   **berikutnya**, bukan di chat yang sedang jalan.
    Skill yang dipasang begitu tidak membawa `vendor/`, `fonts/`, dan `player.js`, jadi
    pada pemakaian pertama agent mengunduhnya sendiri — daftar URL-nya ada di
    `SKILL.md` bagian "Dependensi".
