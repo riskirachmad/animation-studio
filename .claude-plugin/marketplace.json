@@ -1,0 +1,29 @@
+{
+  "name": "animation-studio",
+  "description": "Animation Studio — 8 animation skills from artemnovitckii/claude-animation-skills plus bang-motion from Bang Tutorial, ported so they build and play in the browser from a phone, with no Python, Node or ffmpeg.",
+  "owner": {
+    "name": "Animation Studio"
+  },
+  "plugins": [
+    {
+      "name": "animation-studio",
+      "source": "./",
+      "displayName": "Animation Studio",
+      "description": "Playable animated pieces from a single HTML page: count-up graphs, 3D map routes, exploded views, minimal line art, low-poly PS1 scenes, voxel builds, flat-vector space, black-and-white line art, and browser motion graphics (openers, promos, bumpers, kinetic typography, explainers). Templates are the originals byte for byte; a small player plays them and fits the 1080x1920 page to a phone screen.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Animation Studio"
+      },
+      "license": "MIT",
+      "keywords": [
+        "animation",
+        "motion-graphics",
+        "explainer",
+        "kinetic-typography",
+        "gsap",
+        "three.js",
+        "reels"
+      ]
+    }
+  ]
+}

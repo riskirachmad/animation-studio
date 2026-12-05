@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua repo, satu preview</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0f;color:#f3f1ea}
+#bg{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 18% 0%, #1c2331 0%, rgba(28,35,49,0) 60%),
+  radial-gradient(90% 60% at 92% 100%, #2b2016 0%, rgba(43,32,22,0) 55%),
+  linear-gradient(180deg,#0b0b0f 0%,#0d0d12 55%,#0a0a0e 100%)}
+#tex{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);background-size:5px 5px}
+#blob{position:absolute;left:-280px;top:800px;width:1250px;height:1250px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(132,164,86,.36) 0%, rgba(132,164,86,0) 62%);
+  filter:blur(40px)}
+.lab{position:absolute;left:96px;top:238px;overflow:hidden;width:900px}
+.big{position:absolute;left:96px;overflow:hidden;width:920px}
+#a1{top:650px}
+#a2{top:800px}
+#b1{top:650px}
+#b2{top:800px}
+.big .in{display:inline-block;font:800 126px/1 'Inter Tight';letter-spacing:-.045em;will-change:transform}
+#b1 .in,#b2 .in{font-size:102px}
+.lab .in{display:inline-block;font:500 30px 'JetBrains Mono';letter-spacing:.2em;color:#8e8e99;
+  will-change:transform}
+#rule{position:absolute;left:96px;top:1012px;width:520px;height:8px;background:#cfef5a;
+  transform-origin:0 50%;transform:scaleX(0)}
+#meta{position:absolute;left:96px;top:1152px;width:880px;overflow:hidden}
+#meta .in{display:inline-block;font:500 33px/1.5 'JetBrains Mono';color:#d6d2c3;letter-spacing:-.01em;
+  will-change:transform}
+#meta b{color:#cfef5a;font-weight:500}
+#foot{position:absolute;left:96px;top:1700px;overflow:hidden;width:900px}
+#foot .in{display:inline-block;font:500 28px 'JetBrains Mono';color:#6f6f7c;will-change:transform}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-fps="30" data-width="1080" data-height="1920">
+  <div id="bg"></div>
+  <div id="tex"></div>
+  <div id="blob"></div>
+  <div class="lab"><span class="in">dua repo · satu lab</span></div>
+  <div id="a1" class="big"><span class="in">dua repo,</span></div>
+  <div id="a2" class="big"><span class="in">satu preview.</span></div>
+  <div id="b1" class="big"><span class="in">html + gsap,</span></div>
+  <div id="b2" class="big"><span class="in">di ponsel kamu.</span></div>
+  <div id="rule"></div>
+  <div id="meta"><span class="in">grafik · peta · exploded · low-poly<br><b>opener · bumper · kinetic type</b></span></div>
+  <div id="foot"><span class="in">tekan Run untuk memutar · ?t=3 untuk beku satu frame</span></div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  var DUR = 6;
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+  gsap.set('.in', { yPercent: 112, filter: 'blur(16px)' });
+  gsap.set('#rule', { scaleX: 0 });
+
+  function enter(sel, at, d) {
+    tl.to(sel, { yPercent: 0, filter: 'blur(0px)', duration: d, ease: 'power4.out' }, at);
+  }
+  function leave(sel, at, d) {
+    tl.to(sel, { yPercent: -112, filter: 'blur(14px)', duration: d, ease: 'power2.in' }, at);
+  }
+  function ruleIn(at) { tl.to('#rule', { scaleX: 1, duration: .95, ease: 'power3.inOut' }, at); }
+  function ruleOut(at) { tl.to('#rule', { scaleX: 0, duration: .5, ease: 'power2.in' }, at); }
+
+  // latar bernapas sepanjang enam detik
+  tl.to('#blob', { x: -46, y: -96, scale: 1.12, duration: DUR, ease: 'none' }, 0);
+
+  enter('.lab .in', .05, .6);
+
+  // beat 1 — dua repo, satu preview
+  enter('#a1 .in', .3, .85);
+  enter('#a2 .in', .45, .9);
+  ruleIn(.55);
+  leave('#a1 .in', 1.9, .4);
+  leave('#a2 .in', 2.0, .4);
+  ruleOut(1.95);
+
+  // beat 2 — html + gsap, di ponsel kamu
+  enter('#b1 .in', 2.4, .8);
+  enter('#b2 .in', 2.55, .85);
+  ruleIn(2.65);
+  leave('#b1 .in', 4.0, .4);
+  leave('#b2 .in', 4.1, .4);
+  ruleOut(4.05);
+
+  // beat 3 — isinya
+  enter('#meta .in', 4.3, .85);
+  enter('#foot .in', 4.95, .7);
+  leave('#meta .in', 5.5, .4);
+  leave('#foot .in', 5.5, .4);
+  leave('.lab .in', 5.55, .35);
+
+  tl.set({}, {}, DUR);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+})();
+</script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "animation-studio",
+  "displayName": "Animation Studio",
+  "version": "1.0.0",
+  "description": "Animated pieces that build and play in the browser: count-up graphs, 3D map routes, exploded views, minimal line art, low-poly PS1 scenes, voxel builds, flat-vector space, black-and-white line art, and browser motion graphics — openers, promos, bumpers, kinetic typography and five explainer styles. Output is a single index.html that autoplays and loops, plus a player that fits the 1080x1920 page to a phone screen.",
+  "author": {
+    "name": "Animation Studio"
+  },
+  "homepage": "https://github.com/artemnovitckii/claude-animation-skills",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion-graphics",
+    "explainer",
+    "opener",
+    "kinetic-typography",
+    "low-poly",
+    "gsap",
+    "three.js",
+    "reels"
+  ]
+}
